@@ -22,7 +22,7 @@ describe("renovate.json", () => {
     expect(shipped).toBeDefined();
     const found = managers
       .filter((m) => m.managerFilePatterns.some((p) => pattern(p).test("src/settings.ts")))
-      .flatMap((m) => m.matchStrings.map((s) => ({ m, value: new RegExp(s).exec(read("src/settings.ts"))?.groups?.currentValue })))
+      .flatMap((m) => m.matchStrings.map((s) => ({ m, value: new RegExp(s).exec(read("src/settings.ts"))?.groups?.["currentValue"] })))
       .filter((x) => x.value !== undefined);
     expect(found).toHaveLength(1);
     expect(found[0]?.value).toBe(shipped);
