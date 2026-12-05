@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+### Patch Changes
+
+- 4273be2: An automated dependency update changes the shipped files, so this PATCH ships them.
+- 57662ce: An automated dependency update changes the shipped files, so this PATCH ships them.
+
 ## 0.1.4
 
 An automated dependency update changes the shipped files, so this PATCH ships them.
