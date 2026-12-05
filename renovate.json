@@ -5,5 +5,19 @@
   ],
   "schedule": [
     "before 6am on saturday"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The compose generator (composeFile in src/settings.ts) writes the same mongo image tag as docker-compose.yml, and test/pure.test.ts checks that the two are equal. This manager gives the generator line the depName and the datasource of the image of docker-compose.yml, so Renovate puts the two tags in one branch.",
+      "managerFilePatterns": [
+        "/^src/settings\\.ts$/"
+      ],
+      "matchStrings": [
+        "\"\\s*image: mongo:(?<currentValue>[^\"\\s]+)\""
+      ],
+      "depNameTemplate": "mongo",
+      "datasourceTemplate": "docker"
+    }
   ]
 }
