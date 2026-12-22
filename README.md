@@ -13,7 +13,7 @@
 
 `@mark1russell7/docker-mongo` provides a complete MongoDB development environment with:
 
-- **Production-ready Docker Compose configuration** - MongoDB 8.0 with health checks, persistent volumes, and environment-based configuration
+- **Production-ready Docker Compose configuration** - MongoDB 9.0 with health checks, persistent volumes, and environment-based configuration
 - **TypeScript utilities** - Type-safe connection management, database initialization, and seeding operations
 - **Zero configuration** - Works out of the box with sensible defaults
 - **Developer-friendly** - Clean API with both programmatic and CLI-friendly variants
@@ -34,7 +34,7 @@
 ```mermaid
 graph TB
     subgraph "Docker Environment"
-        A[MongoDB Container<br/>mongo:8.0]
+        A[MongoDB Container<br/>mongo:9.0]
         B[(Volume: mongodb_data<br/>/data/db)]
         C[(Volume: mongodb_config<br/>/data/configdb)]
 
@@ -72,7 +72,7 @@ graph TB
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  MongoDB Container (mongo:8.0)                              │
+│  MongoDB Container (mongo:9.0)                              │
 │  ┌───────────────────────────────────────────────────────┐  │
 │  │  MongoDB Server                                       │  │
 │  │  - Port: 27017                                        │  │
@@ -640,7 +640,7 @@ jobs:
 
     services:
       mongodb:
-        image: mongo:8.0
+        image: mongo:9.0
         env:
           MONGO_INITDB_DATABASE: test_db
         ports:

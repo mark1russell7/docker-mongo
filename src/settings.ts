@@ -271,7 +271,7 @@ function keyFileEntrypoint(replicaSet: string): string[] {
  */
 export function composeFile(settings: MongoSettings): string {
   // mongod 8.0 refuses to start on Linux 6.19 to 7.0.13 (SERVER-121912). With rseq kept by glibc,
-  // TCMalloc uses per-thread caches and mongod starts. Remove it when a mongo:8.0 image starts without it.
+  // TCMalloc uses per-thread caches and mongod starts. Remove it when a test shows that the mongo:9.0 image starts without it.
   const environment = [`MONGO_INITDB_DATABASE=${settings.dbName}`, "GLIBC_TUNABLES=glibc.pthread.rseq=1"];
   const auth = settings.user !== undefined && settings.password !== undefined;
   if (auth) {
@@ -286,7 +286,7 @@ export function composeFile(settings: MongoSettings): string {
   const lines = [
     "services:",
     "  mongodb:",
-    "    image: mongo:8.0",
+    "    image: mongo:9.0",
     `    container_name: ${settings.containerName}`,
     ...start,
     "    ports:",
