@@ -12,7 +12,7 @@
 
 services:
   mongodb:
-    image: mongo:8.3
+    image: mongo:9.0
     container_name: ${MONGO_CONTAINER_NAME:-mongo-db}
     ports:
       # Loopback only: this MongoDB has no authentication, so it must not be reachable from the network
@@ -23,7 +23,7 @@ services:
     environment:
       - MONGO_INITDB_DATABASE=${MONGO_DB_NAME:-app}
       # mongod 8.0 refuses to start on Linux 6.19 to 7.0.13 (SERVER-121912): glibc keeps rseq, so TCMalloc
-      # uses per-thread caches. Remove this line when a mongo:8.0 image starts on those kernels without it.
+      # uses per-thread caches. Remove this line when a test shows that the mongo:9.0 image starts on those kernels without it.
       - GLIBC_TUNABLES=glibc.pthread.rseq=1
     healthcheck:
       test: mongosh --eval "db.adminCommand('ping')"
