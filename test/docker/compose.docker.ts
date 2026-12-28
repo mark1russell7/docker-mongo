@@ -9,8 +9,10 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { IndexOptions } from "mongodb";
 import { afterAll, describe, expect, it } from "vitest";
 import { withConnection } from "../../src/connect.js";
+import { initDatabase } from "../../src/init.js";
 import { composeFile, connectionConfig, resolveMongoConfig, type MongoEnv } from "../../src/pure.js";
 
 /** A password for the containers of this test only. */
@@ -85,6 +87,14 @@ describe("the Compose file of the settings starts a server that the connection s
         return db.collection("probe").countDocuments({ case: c.name });
       });
       expect(count).toBe(1);
+
+      // The driver sends each index option to the server, and the server examines it.
+      const target = connectionConfig(settings);
+      const index = (options: IndexOptions) => ({ ...target, collections: [{ name: "people", indexes: [{ keys: { email: 1 }, options }] }] });
+      expect(await initDatabase(index({ unique: true }))).toEqual({ created: ["people"], existing: [], indexesCreated: 1 });
+      const indexes = await withConnection(target, (db) => db.collection("people").indexes());
+      expect(indexes).toContainEqual(expect.objectContaining({ key: { email: 1 }, unique: true }));
+      await expect(initDatabase(index({ name: "second", commitQuorum: 1 }))).rejects.toThrow(/commitQuorum/);
     });
   }
 });

@@ -655,7 +655,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - run: npm ci
       - run: npm test
@@ -783,7 +783,7 @@ interface CollectionConfig {
 
 interface IndexConfig {
   keys: IndexSpecification;        // Index keys (e.g., { email: 1 })
-  options?: CreateIndexesOptions;  // Index options (e.g., { unique: true })
+  options?: IndexOptions;          // Index options (e.g., { unique: true })
 }
 
 interface InitConfig {
