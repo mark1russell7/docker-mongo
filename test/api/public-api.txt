@@ -92,7 +92,7 @@ export interface ConnectionUriOptions {
 ### .#IndexConfig
 export interface IndexConfig {
     keys: IndexSpecification;
-    options?: CreateIndexesOptions;
+    options?: IndexOptions;
 }
 
 ### .#InitConfig
