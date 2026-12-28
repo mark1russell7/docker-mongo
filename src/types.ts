@@ -2,14 +2,15 @@
  * Type definitions for docker-mongo utilities
  */
 
-import type { Db, IndexSpecification, CreateIndexesOptions } from "mongodb";
+import type { Db, IndexSpecification, IndexOptions } from "mongodb";
 
 /**
  * Index configuration for a collection
  */
 export interface IndexConfig {
   keys: IndexSpecification;
-  options?: CreateIndexesOptions;
+  /** The options of the index, for example `unique`. The server refuses an option of the command, for example `commitQuorum`. */
+  options?: IndexOptions;
 }
 
 /**
